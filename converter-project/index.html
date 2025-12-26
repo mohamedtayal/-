@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محول الملفات الشامل | ConvertHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-sync-alt"></i></div>
+                <span>ConvertHub</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">الرئيسية</a></li>
+                <li><a href="#converters">المحولات</a></li>
+                <li><a href="#features">المميزات</a></li>
+            </ul>
+            <button class="mobile-menu" id="mobileMenu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-content">
+            <h1>حوّل ملفاتك <span class="gradient-text">بسهولة وسرعة</span></h1>
+            <p>منصة متكاملة لتحويل الملفات بين جميع التنسيقات - PDF، Word، صور والمزيد</p>
+            <a href="#converters" class="cta-btn">
+                <span>ابدأ التحويل</span>
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Converters Section -->
+    <section class="converters-section" id="converters">
+        <div class="section-header">
+            <h2>اختر نوع التحويل</h2>
+            <p>حدد التنسيق المطلوب من القائمة أدناه</p>
+        </div>
+        
+        <div class="categories">
+            <button class="cat-btn active" data-cat="all"><i class="fas fa-th-large"></i> الكل</button>
+            <button class="cat-btn" data-cat="docs"><i class="fas fa-file-alt"></i> المستندات</button>
+            <button class="cat-btn" data-cat="images"><i class="fas fa-image"></i> الصور</button>
+            <button class="cat-btn" data-cat="tools"><i class="fas fa-tools"></i> أدوات</button>
+        </div>
+
+        <div class="converters-grid" id="convertersGrid">
+            <div class="converter-card" data-cat="images" data-id="img-pdf">
+                <div class="card-icon"><i class="fas fa-image"></i><i class="fas fa-arrow-left"></i><i class="fas fa-file-pdf"></i></div>
+                <h3>صور → PDF</h3>
+                <p>تحويل الصور إلى ملف PDF</p>
+            </div>
+            <div class="converter-card" data-cat="images" data-id="jpg-png">
+                <div class="card-icon"><i class="fas fa-file-image"></i><i class="fas fa-exchange-alt"></i><i class="fas fa-file-image"></i></div>
+                <h3>JPG ⇄ PNG</h3>
+                <p>تحويل بين صيغ الصور</p>
+            </div>
+            <div class="converter-card" data-cat="images" data-id="img-webp">
+                <div class="card-icon"><i class="fas fa-image"></i><i class="fas fa-arrow-left"></i><i class="fas fa-globe"></i></div>
+                <h3>صور → WebP</h3>
+                <p>تحويل الصور إلى WebP</p>
+            </div>
+            <div class="converter-card" data-cat="images" data-id="img-compress">
+                <div class="card-icon"><i class="fas fa-compress-alt"></i></div>
+                <h3>ضغط الصور</h3>
+                <p>تقليل حجم الصور</p>
+            </div>
+            <div class="converter-card" data-cat="docs" data-id="word-pdf">
+                <div class="card-icon"><i class="fas fa-file-word"></i><i class="fas fa-arrow-left"></i><i class="fas fa-file-pdf"></i></div>
+                <h3>Word → PDF</h3>
+                <p>تحويل Word إلى PDF</p>
+            </div>
+            <div class="converter-card" data-cat="tools" data-id="zip">
+                <div class="card-icon"><i class="fas fa-file-archive"></i></div>
+                <h3>ضغط ZIP</h3>
+                <p>ضغط الملفات في أرشيف</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section" id="uploadSection">
+        <div class="upload-container">
+            <div class="selected-converter" id="selectedConverter">
+                <div class="converter-info"><i class="fas fa-image"></i><span>صور → PDF</span></div>
+                <button class="change-btn" id="changeBtn"><i class="fas fa-exchange-alt"></i> تغيير</button>
+            </div>
+
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                <h3>اسحب الملفات هنا</h3>
+                <p>أو اضغط لاختيار الملفات</p>
+                <span class="formats" id="formats">JPG, PNG, GIF</span>
+                <input type="file" id="fileInput" multiple hidden>
+            </div>
+
+            <div class="files-list" id="filesList"></div>
+
+            <div class="options-box" id="optionsBox">
+                <h4>خيارات التحويل</h4>
+                <div class="options-grid" id="optionsGrid"></div>
+            </div>
+
+            <div class="action-btns" id="actionBtns">
+                <button class="btn btn-secondary" id="clearBtn"><i class="fas fa-trash"></i> مسح</button>
+                <button class="btn btn-primary" id="convertBtn"><i class="fas fa-magic"></i> تحويل</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Result Section -->
+    <section class="result-section" id="resultSection">
+        <div class="result-container">
+            <div class="progress-box" id="progressBox">
+                <div class="spinner"></div>
+                <h3>جاري التحويل...</h3>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                <span id="progressText">0%</span>
+            </div>
+
+            <div class="success-box" id="successBox">
+                <div class="success-icon"><i class="fas fa-check"></i></div>
+                <h3>تم التحويل بنجاح!</h3>
+                <div class="result-files" id="resultFiles"></div>
+                <div class="result-btns">
+                    <button class="btn btn-primary" id="downloadAll"><i class="fas fa-download"></i> تحميل الكل</button>
+                    <button class="btn btn-secondary" id="convertMore"><i class="fas fa-redo"></i> تحويل المزيد</button>
+                </div>
+            </div>
+
+            <div class="error-box" id="errorBox">
+                <div class="error-icon"><i class="fas fa-times"></i></div>
+                <h3>حدث خطأ!</h3>
+                <p id="errorMsg"></p>
+                <button class="btn btn-primary" id="retryBtn"><i class="fas fa-redo"></i> إعادة المحاولة</button>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
